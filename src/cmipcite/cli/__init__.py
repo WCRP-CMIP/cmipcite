@@ -80,9 +80,8 @@ def get(  # noqa: PLR0913
     doi_granularity: Annotated[
         Optional[DOIGranularity],
         typer.Option(
-            help="Only valid for CMIP6 data (where it defaults to experiment). "
-            "Desired granularity of the retrieved DOIs. "
-            ""
+            help="Desired granularity of the retrieved DOIs. "
+            "Note that not all projects support all options (e.g. only CMIP6 supports model-level granularity)."
         ),
     ] = None,
     multi_dataset_handling: Annotated[
@@ -105,8 +104,8 @@ def get(  # noqa: PLR0913
         typer.Option(
             help="Only valid for CMIP6 data (where it defaults to allow previous). "
             "Whether to only look at the current dataset PID or allow looking at "
-            "the previous dataset PID (if it exists)"
-            " if the current one does not have a DOI."
+            "the previous dataset PID (if it exists) "
+            "if the current one does not have a DOI."
         ),
     ] = None,
     table_columns: Annotated[

@@ -16,7 +16,7 @@
 # # How to get a table ?
 #
 # To show the data that you are using in your research,
-# you can use table created by cmipcite.
+# you can use a table created by cmipcite.
 
 
 # %% [markdown]
@@ -44,8 +44,8 @@ print(bib)
 
 
 # %% [markdown]
-# Or you can also put the DOI directly, by changing the `table_columns` arg.
-# This arg also allows you to choose the other column from all the dataset global attrs.
+# Or you can also put the DOI directly, by changing the `table_columns` argument.
+# This argument also allows you to choose the other column from all the dataset global attrs.
 
 # %%
 table = get(

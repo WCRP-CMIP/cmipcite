@@ -92,7 +92,7 @@ def test_warnings_CMIP7():
         UserWarning,
         match=re.escape(
             "dataset_pid_lookup is not used for CMIP7. "
-            " Ignoring the dataset_pid_lookup parameter.",
+            "Ignoring the dataset_pid_lookup parameter.",
         ),
     ):
         out1 = get(
@@ -105,8 +105,8 @@ def test_warnings_CMIP7():
         UserWarning,
         match=re.escape(
             "doi_granularity is not used for CMIP7. "
-            "All dois are at the experiment level."
-            " Ignoring the doi_granularity parameter.",
+            "All dois are at the experiment level. "
+            "Ignoring the doi_granularity parameter.",
         ),
     ):
         out2 = get(
