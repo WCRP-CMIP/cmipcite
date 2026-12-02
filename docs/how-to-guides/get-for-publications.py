@@ -13,7 +13,7 @@
 # ---
 
 # %% [markdown] editable=true slideshow={"slide_type": ""}
-# # How to get a table ?
+# # Preparing a publication with cmipcite
 #
 # To show the data that you are using in your research,
 # you can use a table created by cmipcite.
@@ -45,7 +45,8 @@ print(bib)
 
 # %% [markdown]
 # Or you can also put the DOI directly, by changing the `table_columns` argument.
-# This argument also allows you to choose the other column from all the dataset global attrs.
+# This argument also allows you to choose the other column from all the dataset global
+# attributes.
 
 # %%
 table = get(

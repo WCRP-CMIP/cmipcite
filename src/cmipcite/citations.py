@@ -248,6 +248,9 @@ def get_mip_era(
     in_value
         Input ID or path to a netCDF file
 
+    get_tracking_id_from_path
+        Function which, given a path outputs the tracking ID
+
     Returns
     -------
     :
@@ -271,7 +274,7 @@ def get_mip_era(
 
 def _in_value_CMIP6_2_pid(  # type: ignore
     in_value: str,
-    CMIP6client: RESTHandleClient | None = None,
+    client: RESTHandleClient | None = None,
     get_tracking_id_from_path: Callable[[Path], str] = get_tracking_id_from_cmip_netcdf,
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
 ) -> str:
@@ -282,7 +285,7 @@ def _in_value_CMIP6_2_pid(  # type: ignore
     in_value
         Input ID or path to a netCDF file
 
-    CMIP6client
+    client
         Client to use for interacting with pyhandle's REST API
 
         If not supplied, a new client with a default handle server URL
@@ -303,8 +306,8 @@ def _in_value_CMIP6_2_pid(  # type: ignore
         Dataset PID associated with the in_value
 
     """
-    if CMIP6client is None:  # pragma: no cover
-        CMIP6client = RESTHandleClient(handle_server_url="http://hdl.handle.net/")
+    if client is None:  # pragma: no cover
+        client = RESTHandleClient(handle_server_url="http://hdl.handle.net/")
 
     if Path(in_value).exists():
         tracking_id = get_tracking_id_from_path(Path(in_value))
@@ -314,7 +317,7 @@ def _in_value_CMIP6_2_pid(  # type: ignore
     else:
         id_in_value = in_value.replace("hdl:", "")
 
-        agg_lev = CMIP6client.get_value_from_handle(id_in_value, "AGGREGATION_LEVEL")
+        agg_lev = client.get_value_from_handle(id_in_value, "AGGREGATION_LEVEL")
         if agg_lev == "DATASET":
             id_is_tracking_id = False
 
@@ -329,7 +332,7 @@ def _in_value_CMIP6_2_pid(  # type: ignore
         pid = get_dataset_pid(
             tracking_id=id_in_value,
             multi_dataset_handling=multi_dataset_handling,
-            CMIP6client=CMIP6client,
+            CMIP6client=client,
         )
 
     else:
@@ -343,6 +346,8 @@ def _in_value_CMIP6_2_pid(  # type: ignore
 def _get_doi_and_version_CMIP6(  # noqa: PLR0913
     in_value: str,
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
+    # doi_granularity's default is set to experiment to fit with CMIP7
+    # (which only supports experiment granularity)
     doi_granularity: DOIGranularity | None = DOIGranularity.EXPERIMENT,
     get_tracking_id_from_path: Callable[[Path], str] = get_tracking_id_from_cmip_netcdf,
     dataset_pid_lookup: DatasetPIDLookupStrategy
@@ -391,14 +396,16 @@ def _get_doi_and_version_CMIP6(  # noqa: PLR0913
     version :
         Version that applies to `in_value`
     """
-    CMIP6client = RESTHandleClient(handle_server_url=server_url)
+    if server_url is None:  # pragma: no cover
+        CMIP6client = RESTHandleClient(handle_server_url="http://hdl.handle.net/")
+    # CMIP6client = RESTHandleClient(handle_server_url=server_url)
 
     # default to Experiment if None
     doi_granularity = doi_granularity or DOIGranularity.EXPERIMENT
 
     pid = _in_value_CMIP6_2_pid(
         in_value,
-        CMIP6client=CMIP6client,
+        client=CMIP6client,
         get_tracking_id_from_path=get_tracking_id_from_path,
         multi_dataset_handling=multi_dataset_handling,
     )

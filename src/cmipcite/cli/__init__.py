@@ -16,7 +16,6 @@ from cmipcite.citations import (
     DOIGranularity,
     FormatOption,
     get_citations,
-    get_latex_table,
     translate_get_args_to_get_citations_kwargs,
 )
 from cmipcite.tracking_id import (
@@ -81,7 +80,8 @@ def get(  # noqa: PLR0913
         Optional[DOIGranularity],
         typer.Option(
             help="Desired granularity of the retrieved DOIs. "
-            "Note that not all projects support all options (e.g. only CMIP6 supports model-level granularity)."
+            "Note that not all projects support all options "
+            "(e.g. only CMIP6 supports model-level granularity)."
         ),
     ] = None,
     multi_dataset_handling: Annotated[
@@ -108,37 +108,16 @@ def get(  # noqa: PLR0913
             "if the current one does not have a DOI."
         ),
     ] = None,
-    table_columns: Annotated[
-        list[str],
-        typer.Option(
-            help="Only valid for LaTeX table format. List of columns to include in"
-            " the table."
-        ),
-    ] = [
-        "source_id",
-        "institution_id",
-        "experiment_id",
-        "variable_id",
-        "version",
-        "reference",
-    ],
 ) -> None:
     """
     Generate citations from CMIP files or tracking IDs or PIDs
     """
     if format == FormatOption.LATEXTABLE:
-        text = get_latex_table(
-            ids_or_paths=in_values,
-            table_columns=table_columns,
-            multi_dataset_handling=multi_dataset_handling,
-            server_url=server_url,
+        raise NotImplementedError(
+            "The `--format latextable` option is not available in the CLI. "
+            "Please use the Python API `get_latex_table()` instead."
         )
 
-        if out_path is None:
-            print(text)
-        else:
-            with open(out_path, "w") as fh:
-                fh.write(text)
     else:
         get_citations_kwargs = translate_get_args_to_get_citations_kwargs(
             format=format,

@@ -92,7 +92,7 @@ def test_warnings_CMIP7():
         UserWarning,
         match=re.escape(
             "dataset_pid_lookup is not used for CMIP7. "
-            "Ignoring the dataset_pid_lookup parameter.",
+            " Ignoring the dataset_pid_lookup parameter.",
         ),
     ):
         out1 = get(
