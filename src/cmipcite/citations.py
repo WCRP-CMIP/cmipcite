@@ -352,7 +352,7 @@ def _get_doi_and_version_CMIP6(  # noqa: PLR0913
     get_tracking_id_from_path: Callable[[Path], str] = get_tracking_id_from_cmip_netcdf,
     dataset_pid_lookup: DatasetPIDLookupStrategy
     | None = DatasetPIDLookupStrategy.ALLOWPREVIOUS,
-    server_url: str | None = "https://hdl.handle.net",
+    server_url: str | None = None,
 ) -> tuple[str, str]:
     """
     Get DOI and version for a given ID or path to a netCDF file
@@ -398,7 +398,6 @@ def _get_doi_and_version_CMIP6(  # noqa: PLR0913
     """
     if server_url is None:  # pragma: no cover
         CMIP6client = RESTHandleClient(handle_server_url="http://hdl.handle.net/")
-    # CMIP6client = RESTHandleClient(handle_server_url=server_url)
 
     # default to Experiment if None
     doi_granularity = doi_granularity or DOIGranularity.EXPERIMENT
@@ -458,7 +457,7 @@ def get_info_from_STAC(
     properties: list[str],
     get_tracking_id_from_path: Callable[[Path], str] = get_tracking_id_from_cmip_netcdf,
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
-    server_url: str | None = "https://transaction.east.esgf.io",
+    server_url: str | None = None,
 ) -> dict[str, Any]:
     """
     Get listed properties from the STAC API based on in_value.
@@ -496,13 +495,21 @@ def get_info_from_STAC(
 
     # set to default if None
     server_url = server_url or "https://transaction.east.esgf.io"
-    url = (
-        f"{server_url}/collections/{mip_era}/items?filter="
-        f"{mip_era.lower()}:tracking_id='{in_value}' OR"
-        f"{mip_era.lower()}:pid='{in_value}'&"
-        "filter-lang=cql2-text&limit=1"
+    prefix = mip_era.lower()
+
+    params = {
+        "filter": (
+            f"{prefix}:tracking_id='{in_value}' OR " f"{prefix}:pid='{in_value}'"
+        ),
+        "filter-lang": "cql2-text",
+        "limit": 1,
+    }
+
+    r = requests.get(
+        f"{server_url}/collections/{mip_era}/items",
+        params=params,
+        timeout=10,
     )
-    r = requests.get(url, timeout=5)
     r.raise_for_status()
     STACdata = r.json()
 
@@ -591,7 +598,7 @@ def _get_doi_from_STACfeatures(in_value: str, STACfeatures: dict[str, Any]) -> s
     CITEdata = responsecitation.json()
 
     doi = str(CITEdata["doi_url"])
-    doi = doi.replace("https://doi.org/", "").upper()
+    doi = doi.replace("https://doi.org/", "")  # .upper()
     return doi
 
 
