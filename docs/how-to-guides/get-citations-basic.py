@@ -18,14 +18,22 @@
 # Citations can be retrieved with the help of the Persistent IDentifiers (PIDs).
 # In the CMIP world, there are two types of PIDs:
 
-#     * file PID (normally referred to as a tracking ID)
-#     * dataset PID (normally simply referred to as PID).
+#     * file PID
+#     * dataset PID
 
+# Different services have different words for these.
+# | Service | File identifier | Dataset identifier |
+# |---|---|---|
+# | STAC | `tracking_id` | `pid` |
+# | Global attributes (netCDF) | `tracking_id` | *(not present)* |
+# | PID service | PID | PID |
+# | cmipcite | `tracking_id` | `pid` |
+#
 # A dataset is a collection of files
 # (for CMIP, this collection of files
 # is for a single variable sampled at a single frequency and spatial sampling
 # from a single model running a single experiment).
-# Both PID types can be given as input.
+# Both PID types can be given as input in cmipcite.
 
 
 # %% [markdown]

@@ -498,9 +498,7 @@ def get_info_from_STAC(
     prefix = mip_era.lower()
 
     params = {
-        "filter": (
-            f"{prefix}:tracking_id='{in_value}' OR " f"{prefix}:pid='{in_value}'"
-        ),
+        "filter": (f"{prefix}:tracking_id='{in_value}' OR {prefix}:pid='{in_value}'"),
         "filter-lang": "cql2-text",
         "limit": 1,
     }
@@ -696,23 +694,17 @@ def get_citations(  # noqa: PLR0913
     server_url: str | None = None,
 ) -> list[str]:
     """
-    Get citations that apply to the given IDs or paths
+    Get citations that apply to the given permanent identifiers (PIDs) or paths
 
-    If your IDs are tracking IDs or paths,
-    then two or more IDs/paths can share the same citation.
-    This function returns the minimum set of citations required
-    i.e. any duplicate citations are removed.
+    If different element of ids_or_paths share the same citation,
+    this function returns the minimum set of citations required i.e. any duplicate
+    citations are removed.
 
     Parameters
     ----------
     ids_or_paths
         Tracking ids (file PID), dataset PIDs and paths for which to get citations.
-
-        Tracking ids identify files.
-        To date, they can be found
-        in the `tracking_id` global attribute of CMIP netCDF files.
-
-        PIDs identify datasets (a group of files).
+        See the Basic How-to guide to understand the different types of PIDs.
 
         Paths should point to a CMIP file with a `tracking_id` global attribute.
 
@@ -748,18 +740,6 @@ def get_citations(  # noqa: PLR0913
 
     Notes
     -----
-    Citations can be retrieved with the help of the Persistent IDentifiers (PIDs).
-    In the CMIP world, there are two types of PIDs:
-
-       * file PID (normally referred to as a tracking ID)
-       * dataset PID (normally simply referred to as PID).
-
-    A dataset is a collection of files
-    (for CMIP, this collection of files
-    is for a single variable sampled at a single frequency and spatial sampling
-    from a single model running a single experiment).
-    Both PID types can be passed to `ids_or_paths`.
-
     For a given PID, we can retrieve an associated DOI.
     However, for CMIP6, there are multiple possibilities for the retrieved DOI.
     These vary based on the granularity of the DOI.
@@ -841,22 +821,15 @@ def get_latex_table(
 ) -> str:
     """Get a LaTeX table of metadata.
 
-    If your IDs are tracking IDs or paths,
-    then two or more IDs/paths can share the same citation.
-    This function returns the minimum a table only with unique columns.
-    Warning: Only works for CMIP7 at the moment.
+    If different element of ids_or_paths share the same citation,
+    this function returns the minimum set of citations required i.e. any duplicate
+    citations are removed.
 
     Parameters
     ----------
     ids_or_paths
         Tracking ids (file PID), dataset PIDs and paths for which to get citations.
-
-        Tracking ids identify files.
-        To date, they can be found
-        in the `tracking_id` global attribute of CMIP netCDF files.
-
-        PIDs identify datasets (a group of files).
-
+        See the Basic How-to guide to understand the different types of PIDs.
         Paths should point to a CMIP file with a `tracking_id` global attribute.
 
     table_columns
@@ -985,6 +958,7 @@ def get(  # noqa: PLR0913
     ----------
     in_values
         Tracking IDs, PIDs or file paths for which to generate citations.
+        See the Basic How-to guide to understand the different types of PIDs.
         Paths should point to a CMIP file with a `tracking_id` global attribute.
 
     format
