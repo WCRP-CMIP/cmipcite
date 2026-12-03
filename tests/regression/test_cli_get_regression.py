@@ -15,17 +15,32 @@ runner = CliRunner()
 
 
 @pytest.mark.parametrize(
+    "in_values",
+    (
+        pytest.param("hdl:21.14100/90f93a05-357c-4ea2-b61f-bf2418700791", id="CMIP6"),
+        pytest.param("hdl:21.14107/eee87809-8c47-4b80-9104-fdd5ee85c8c4", id="CMIP7"),
+    ),
+)
+@pytest.mark.parametrize(
     "out_path, out_format, author_list_style, doi_granularity",
     (
         pytest.param(None, None, None, None, id="defaults"),
         pytest.param("tmp.bib", "bibtex", "short", "experiment", id="bib-short-exp"),
+        pytest.param("tmp2.bib", "bibtex", "long", "model", id="bib-long-bib"),
         pytest.param("tmp.txt", "text", "long", "model", id="text-long-model"),
+        pytest.param("tmp2.txt", "text", "short", "experiment", id="text-short-exp"),
     ),
 )
 def test_citations_args(  # noqa: PLR0913
-    out_path, out_format, author_list_style, doi_granularity, file_regression, tmpdir
+    in_values,
+    out_path,
+    out_format,
+    author_list_style,
+    doi_granularity,
+    file_regression,
+    tmpdir,
 ):
-    args = ["get", "hdl:21.14100/f2f502c9-9626-31c6-b016-3f7c0534803b"]
+    args = ["get", in_values]
 
     if out_path is not None:
         out_path_full = Path(tmpdir) / out_path
