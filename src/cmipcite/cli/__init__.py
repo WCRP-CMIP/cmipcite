@@ -77,7 +77,7 @@ def get(  # noqa: PLR0913
         ),
     ] = AuthorListStyle.LONG,
     doi_granularity: Annotated[
-        Optional[DOIGranularity],
+        DOIGranularity,
         typer.Option(
             help="Desired granularity of the retrieved DOIs. "
             "Note that not all projects support all options "
