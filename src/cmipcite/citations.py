@@ -685,8 +685,8 @@ def get_doi_and_version(
 def get_citations(  # noqa: PLR0913
     ids_or_paths: list[str],
     get_citation: Callable[[str, str], str],
+    doi_granularity: DOIGranularity,
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
-    doi_granularity: DOIGranularity = DOIGranularity.EXPERIMENT,
     dataset_pid_lookup: DatasetPIDLookupStrategy | None = None,
     server_url: str | None = None,
 ) -> list[str]:
