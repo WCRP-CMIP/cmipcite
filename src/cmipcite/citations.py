@@ -348,7 +348,7 @@ def _get_doi_and_version_CMIP6(  # noqa: PLR0913
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
     # doi_granularity's default is set to experiment to fit with CMIP7
     # (which only supports experiment granularity)
-    doi_granularity: DOIGranularity | None = DOIGranularity.EXPERIMENT,
+    doi_granularity: DOIGranularity = DOIGranularity.EXPERIMENT,
     get_tracking_id_from_path: Callable[[Path], str] = get_tracking_id_from_cmip_netcdf,
     dataset_pid_lookup: DatasetPIDLookupStrategy
     | None = DatasetPIDLookupStrategy.ALLOWPREVIOUS,
@@ -398,9 +398,6 @@ def _get_doi_and_version_CMIP6(  # noqa: PLR0913
     """
     if server_url is None:  # pragma: no cover
         CMIP6client = RESTHandleClient(handle_server_url="http://hdl.handle.net/")
-
-    # default to Experiment if None
-    doi_granularity = doi_granularity or DOIGranularity.EXPERIMENT
 
     pid = _in_value_CMIP6_2_pid(
         in_value,
@@ -494,7 +491,7 @@ def get_info_from_STAC(
         raise NotImplementedError(message)
 
     # set to default if None
-    server_url = server_url or "https://transaction.east.esgf.io"
+    server_url = server_url or "https://search.east.esgf.io"
     prefix = mip_era.lower()
 
     params = {
@@ -603,7 +600,7 @@ def _get_doi_from_STACfeatures(in_value: str, STACfeatures: dict[str, Any]) -> s
 def get_doi_and_version(
     in_value: str,
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
-    doi_granularity: DOIGranularity | None = None,
+    doi_granularity: DOIGranularity = DOIGranularity.EXPERIMENT,
     dataset_pid_lookup: DatasetPIDLookupStrategy | None = None,
     server_url: str | None = None,
 ) -> tuple[str, str]:
@@ -659,7 +656,7 @@ def get_doi_and_version(
         )
 
     else:  # CMIP7
-        if doi_granularity is not None:
+        if doi_granularity == DOIGranularity.MODEL:
             warnings.warn(
                 "doi_granularity is not used for CMIP7. "
                 "All dois are at the experiment level."
@@ -689,7 +686,7 @@ def get_citations(  # noqa: PLR0913
     ids_or_paths: list[str],
     get_citation: Callable[[str, str], str],
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
-    doi_granularity: DOIGranularity | None = None,
+    doi_granularity: DOIGranularity = DOIGranularity.EXPERIMENT,
     dataset_pid_lookup: DatasetPIDLookupStrategy | None = None,
     server_url: str | None = None,
 ) -> list[str]:
@@ -945,7 +942,7 @@ def get(  # noqa: PLR0913
     author_list_style: AuthorListStyle = AuthorListStyle.LONG,
     multi_dataset_handling: MultiDatasetHandlingStrategy | None = None,
     table_columns: list[str] = TABLE_COLUMNS_DEFAULT,
-    doi_granularity: DOIGranularity | None = None,
+    doi_granularity: DOIGranularity = DOIGranularity.EXPERIMENT,
     dataset_pid_lookup: DatasetPIDLookupStrategy | None = None,
     server_url: str | None = None,
 ) -> list[str] | str:

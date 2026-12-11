@@ -83,7 +83,7 @@ def get(  # noqa: PLR0913
             "Note that not all projects support all options "
             "(e.g. only CMIP6 supports model-level granularity)."
         ),
-    ] = None,
+    ] = DOIGranularity.EXPERIMENT,
     multi_dataset_handling: Annotated[
         Optional[MultiDatasetHandlingStrategy],
         typer.Option(
