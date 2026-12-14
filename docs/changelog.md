@@ -23,6 +23,10 @@ from the examples given in that link.
 
 ## CMIP Cite v0.4.0 (2026-12-14)
 
+### 🆕 Features
+
+- Added support for CMIP7 and retrieval of citations in multiple formats e.g. latex tables and `.bib` entries. ([#14](https://github.com/WCRP-CMIP/cmipcite/pull/14))
+
 ### 🐛 Bug Fixes
 
 - Added error handling and looking at the previous versionPID when there is no DOI found. ([#11](https://github.com/WCRP-CMIP/cmipcite/pull/11))
