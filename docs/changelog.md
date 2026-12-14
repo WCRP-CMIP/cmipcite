@@ -21,6 +21,13 @@ from the examples given in that link.
 
 <!-- towncrier release notes start -->
 
+## CMIP Cite v0.4.0 (2026-12-14)
+
+### 🐛 Bug Fixes
+
+- Added error handling and looking at the previous versionPID when there is no DOI found. ([#11](https://github.com/WCRP-CMIP/cmipcite/pull/11))
+
+
 ## CMIP Cite v0.3.0 (2025-11-13)
 
 ### ⚠️ Breaking Changes
